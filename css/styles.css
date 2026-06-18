@@ -1,0 +1,260 @@
+@font-face {
+    font-family: 'Aroma Vintage';
+    src: url('../assets/fonts/AromaVintage-Regular.otf');
+}
+
+@font-face {
+    font-family: 'Twilight Luminance';
+    src: url('../assets/fonts/Twilight\ Luminance\ Free.otf');
+}
+
+@font-face {
+    font-family: 'Garet';
+    src: url('../assets/fonts/Garet-Book.ttf');
+}
+
+:root {
+    --welcome-message-fz: 2rem;
+    --welcome-message-span-fz: 1.5rem;
+    --sign-bg: #b4764f;
+    --nav-border-color: #5f3c26;
+    --nav-item-shadow-color: #663c22;
+    --active-bg-color: #47240e;
+    --active-shadow-color: #47240e;
+
+    --menu-item-height: 200px;
+    --menu-item-width: 150px;
+    --product-name-fz: 0.7rem;
+    --product-description-fz: 0.6rem;
+    --product-price-fz: 1rem;
+    --mxn-fz: 0.5rem;
+
+    --header-height: 19vh;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    height: var(--header-height);
+}
+
+main {
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+@media screen and (min-width: 424px) {
+    :root {
+        --welcome-message-fz: 3rem;
+        --welcome-message-span-fz: 2rem;
+        --header-height: 21vh;
+        --menu-item-width: 200px;
+    }
+}
+
+@media screen and (min-width: 767px) {
+    :root {
+        --welcome-message-fz: 3rem;
+        --welcome-message-span-fz: 2rem;
+        --header-height: 21vh;
+        --menu-item-width: 200px;
+    }
+
+    .menu-items-container {
+    grid-template-columns: 1fr 1fr 1fr !important;
+}
+}
+
+/*===================================================
+    HEADER
+===================================================*/
+
+.banner, .welcome-message, .sign {
+    margin: 0;
+}
+
+.banner,
+.welcome-message-container,
+.welcome-message {
+    display: flex;
+    align-items: center;
+}
+
+.welcome-message-container,
+.welcome-message {
+    flex-direction: column;
+}
+
+.banner {
+    box-sizing: border-box;
+    
+    justify-content: center;
+
+    width: 100%;
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+
+    background-image: url('../assets/images/backgrounds/wood-texture-1920p.webp');
+    background-size: cover;
+    background-position: center center;
+}
+
+.welcome-message-container {
+    color: rgb(240, 228, 218);
+}
+
+.welcome-message,
+.sign,
+.nav-item {
+    font-family: 'Aroma Vintage';
+}
+
+.welcome-message {
+    margin-bottom: 5px;
+    
+    font-weight: 100;
+    font-size: var(--welcome-message-fz);
+}
+
+.welcome-message span {
+    display: inline-block;
+    font-family: 'Twilight Luminance';
+    font-size: var(--welcome-message-span-fz);
+}
+
+.sign {
+    position: relative;
+
+    text-align: center;
+    padding: 0.1em 0.5em;
+
+    color: white;
+    background-color: var(--sign-bg);
+}
+
+.sign::before {
+    display: inline-block;
+    top: 0;
+    left: -70px;
+
+    position: absolute;
+    content: '';
+    width: 200px;
+    border-top: 1px solid var(--sign-bg);
+}
+
+.logo {
+    height: 100px;
+}
+
+.navbar {
+    padding: 0;
+    margin: 0;
+    border-top: 2px solid var(--nav-border-color);
+}
+
+.nav-items {
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    justify-content: space-around;
+    gap: 2px;
+    list-style: none;
+}
+
+.nav-item {
+    background-color: var(--sign-bg);
+    box-shadow: 0 1px 1px var(--nav-item-shadow-color);
+    text-align: center;
+
+    color: #ebd3c4;
+    flex: 1;
+    padding: 0.2em 0.5em;
+    margin: 0;
+}
+
+.active {
+    color: white;
+    background-color: var(--active-bg-color);
+    box-shadow: 0 1px 1px var(--active-shadow-color);
+}
+
+/* ===================================
+    PRODUCTS
+=================================== */
+
+.menu-items-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+}
+
+.menu-item {
+    position: relative;
+
+    box-sizing: border-box;
+    background-color: white;
+    height: var(--menu-item-height);
+    width: var(--menu-item-width);
+
+    border-radius: 10px;
+    border: 1px solid rgb(204, 190, 190);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+}
+
+.product-image {
+    width: calc(var(--menu-item-width) / 2);
+    margin-bottom: 10px;
+}
+
+.product-name,
+.product-description,
+.product-price {
+    font-family: 'Garet';
+    margin: 0;
+}
+
+.product-name,
+.product-price {
+    font-weight: bold;
+}
+
+.product-name {
+    font-size: var(--product-name-fz);
+}
+
+.product-description {
+    margin-top: 2px;
+    font-size: var(--product-description-fz);
+}
+
+.product-price {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: var(--product-price-fz);
+    margin-top: 10px;
+    align-self: flex-end;
+}
+
+.product-price span {
+    font-size: var(--mxn-fz);
+}
